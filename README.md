@@ -1,34 +1,33 @@
-# taf-kmc
+# KMC
 
-TAFFISH wrapper for [KMC](https://github.com/refresh-bio/KMC), the fast
-disk-based k-mer counter and KMC database manipulation toolkit.
+KMC counts k-mers in FASTA, FASTQ or BAM files and stores the counts in KMC or KFF databases.
 
-This repository packages upstream KMC 3.2.4 as a TAFFISH tool app. It installs
-the official Linux `v3.2.4` binary release for the target architecture and
-exposes the upstream `kmc` executable through the versioned `taf-kmc` command.
-The same container also includes `kmc_tools`, `kmc_dump`, `libkmc_core.a`, and
-`kmc_runner.h` from the upstream binary package.
+> If you use TAFFISH in your research, please [cite the TAFFISH paper](https://doi.org/10.1093/bioinformatics/btag825).
+
+**TAFFISH Tool** · `kmc` · `3.2.4-r1` · [Upstream](https://github.com/refresh-bio/KMC) · [TAFFISH Hub](https://taffish.github.io/en/apps/kmc/3.2.4-r1/)
+
+**[Installation](#installation) · [Quick Start](#quick-start) · [Usage](#usage) · [Inputs and Outputs](#inputs-and-outputs) · [Technical Details](#technical-details) · [Citation](#license-and-citation)**
 
 ## Installation
 
-Install from the public TAFFISH Hub index:
+New to TAFFISH? [Install TAFFISH](https://github.com/taffish/taffish-docs/blob/main/en/quick-start.en.md#install-taffish) and prepare a supported container backend first.
+
+Container platforms: `linux/amd64`, `linux/arm64`.
 
 ```sh
 taf update
-taf install kmc
-```
-
-Install the exact release:
-
-```sh
 taf install kmc 3.2.4-r1
 ```
 
-For local testing before the app is published to the public index:
+## Quick Start
+
+Use FASTQ reads in `reads.fq`, reserve the `sample_k27` prefix and create `kmc_tmp/` with enough writable scratch space.
 
 ```sh
-taf install --from .
+taf-kmc-v3.2.4-r1 kmc -k27 -m24 -t8 -ci2 reads.fq sample_k27 kmc_tmp
 ```
+
+Check that both database files, `sample_k27.kmc_pre` and `sample_k27.kmc_suf`, are present.
 
 ## Usage
 
@@ -129,7 +128,62 @@ available as-is, including FASTQ, FASTA, multi-FASTA, BAM, KMC input, gzipped
 input, KMC/KFF output, RAM-only mode, JSON execution summaries, histograms,
 set operations, database transforms, and read filtering.
 
-## Package
+### TAFFISH help
+
+```sh
+taf-kmc-v3.2.4-r1 --help
+```
+
+See [this release on TAFFISH Hub](https://taffish.github.io/en/apps/kmc/3.2.4-r1/) for the original help and, where available, structured guides, parameters and command previews.
+
+## Inputs and Outputs
+
+KMC accepts FASTA, FASTQ, BAM or an existing KMC database. The default database consists of two files with the same prefix, `.kmc_pre` and `.kmc_suf`. KFF is an alternative output format. Temporary files need a separate writable location with enough space.
+
+## Technical Details
+
+Release: [v3.2.4-r1](https://github.com/taffish/kmc/tree/v3.2.4-r1) · [Package manifest](https://github.com/taffish/kmc/blob/5f53e8df41a0e75c0220ef84f58d513d772ba27a/taffish.toml) · Image: `ghcr.io/taffish/kmc:3.2.4-r1`
+
+<details>
+<summary>Package overview</summary>
+
+TAFFISH wrapper for [KMC](https://github.com/refresh-bio/KMC), the fast
+disk-based k-mer counter and KMC database manipulation toolkit.
+
+This repository packages upstream KMC 3.2.4 as a TAFFISH tool app. It installs
+the official Linux `v3.2.4` binary release for the target architecture and
+exposes the upstream `kmc` executable through the versioned `taf-kmc` command.
+The same container also includes `kmc_tools`, `kmc_dump`, `libkmc_core.a`, and
+`kmc_runner.h` from the upstream binary package.
+
+</details>
+
+<details>
+<summary>Installation notes and alternatives</summary>
+
+Install from the public TAFFISH Hub index:
+
+```sh
+taf update
+taf install kmc
+```
+
+Install the exact release:
+
+```sh
+taf install kmc 3.2.4-r1
+```
+
+To test a local source checkout instead:
+
+```sh
+taf install --from .
+```
+
+</details>
+
+<details>
+<summary>Package</summary>
 
 ```text
 name: kmc
@@ -139,7 +193,10 @@ kind: tool
 image: ghcr.io/taffish/kmc:3.2.4-r1
 ```
 
-## Container
+</details>
+
+<details>
+<summary>Container</summary>
 
 The container image is built from `docker/Dockerfile`. It starts from
 `debian:12-slim`, downloads the official KMC 3.2.4 Linux binary archive for
@@ -205,19 +262,10 @@ Each smoke command is self-contained because the public index runs every
 `[smoke].test` entry in a fresh temporary container. No smoke entry depends on
 files created by an earlier entry.
 
-## Upstream
+</details>
 
-- Project: KMC
-- Source: <https://github.com/refresh-bio/KMC>
-- Release: <https://github.com/refresh-bio/KMC/releases/tag/v3.2.4>
-- Upstream license: GPL-3.0
-- Primary citation: Kokot et al. 2017, doi:10.1093/bioinformatics/btx304,
-  PMID:28472236
-- Additional citations: Deorowicz et al. 2015,
-  doi:10.1093/bioinformatics/btv022, PMID:25609798; Deorowicz et al. 2013,
-  doi:10.1186/1471-2105-14-160, PMID:23679007
-
-## Maintainer Notes
+<details>
+<summary>Maintainer Notes</summary>
 
 Useful checks before publishing:
 
@@ -232,6 +280,32 @@ docker run --rm ghcr.io/taffish/kmc:3.2.4-r1 kmc
 docker run --rm ghcr.io/taffish/kmc:3.2.4-r1 kmc_tools
 ```
 
+</details>
+
+## License and Citation
+
+TAFFISH packaging: `Apache-2.0`.
+
+Upstream license information: GPL-3.0.
+
+### Upstream
+
+- Project: KMC
+- Source: <https://github.com/refresh-bio/KMC>
+- Release: <https://github.com/refresh-bio/KMC/releases/tag/v3.2.4>
+- Upstream license: GPL-3.0
+- Primary citation: Kokot et al. 2017, doi:10.1093/bioinformatics/btx304,
+  PMID:28472236
+- Additional citations: Deorowicz et al. 2015,
+  doi:10.1093/bioinformatics/btv022, PMID:25609798; Deorowicz et al. 2013,
+  doi:10.1186/1471-2105-14-160, PMID:23679007
+
+### Packaging and third-party terms
+
 The repository wrapper files are licensed under Apache-2.0. Upstream KMC is
 distributed under GPL-3.0, and third-party components are distributed under
 their own upstream licenses.
+
+### Citing TAFFISH
+
+Han K et al. [TAFFISH: shell-native command-level reproducibility for bioinformatics](https://doi.org/10.1093/bioinformatics/btag825). *Bioinformatics*. 2026;42(12):btag825.
