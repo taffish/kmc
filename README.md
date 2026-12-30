@@ -8,6 +8,16 @@ KMC counts k-mers in FASTA, FASTQ or BAM files and stores the counts in KMC or K
 
 **[Installation](#installation) · [Quick Start](#quick-start) · [Usage](#usage) · [Inputs and Outputs](#inputs-and-outputs) · [Technical Details](#technical-details) · [Citation](#license-and-citation)**
 
+## What's Included
+
+**KMC 3.2.4** includes three programs. Put the selected name after the TAFFISH launcher.
+
+- `kmc` counts k-mers and writes KMC databases.
+- `kmc_tools` compares and transforms databases, generates histograms and exports counts.
+- `kmc_dump` is the deprecated export command. For new exports, use the `dump` operation of `kmc_tools transform`.
+
+The experimental Python interface is outside this package.
+
 ## Installation
 
 New to TAFFISH? [Install TAFFISH](https://github.com/taffish/taffish-docs/blob/main/en/quick-start.en.md#install-taffish) and prepare a supported container backend first.
