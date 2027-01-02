@@ -2,9 +2,14 @@
 
 KMC counts k-mers in FASTA, FASTQ or BAM files and stores the counts in KMC or KFF databases.
 
-> If you use TAFFISH in your research, please [cite the TAFFISH paper](https://doi.org/10.1093/bioinformatics/btag825).
+KMC is developed by the [KMC project](https://github.com/refresh-bio/KMC). [TAFFISH](https://taffish.com) maintains this package and its container images.
 
-**TAFFISH Tool** · `kmc` · `3.2.4-r1` · [Upstream](https://github.com/refresh-bio/KMC) · [TAFFISH Hub](https://taffish.github.io/en/apps/kmc/3.2.4-r1/)
+> If you find TAFFISH useful in your research, please [cite our paper](https://doi.org/10.1093/bioinformatics/btag825).
+
+**TAFFISH Tool** · `kmc` · `3.2.4-r1`
+
+📖 **Documentation** — Find installation instructions and package help on [TAFFISH Hub](https://taffish.github.io/en/apps/kmc/3.2.4-r1/).\
+📦 **Container images** — Available on [Docker Hub](https://hub.docker.com/r/taffish/kmc) and [GHCR](https://github.com/taffish/kmc/pkgs/container/kmc).
 
 **[Installation](#installation) · [Quick Start](#quick-start) · [Usage](#usage) · [Inputs and Outputs](#inputs-and-outputs) · [Technical Details](#technical-details) · [Citation](#license-and-citation)**
 
